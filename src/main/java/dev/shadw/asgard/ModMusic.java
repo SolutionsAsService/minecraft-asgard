@@ -44,6 +44,7 @@ import net.minecraft.world.phys.AABB;
 public final class ModMusic {
 	private static final List<Cues> ALL = new ArrayList<>();
 	private static boolean hooked = false;
+	private static String commandRoot = null;
 	private static boolean enabled = true;
 	private static boolean loaded = false;
 	private static int ticks = 0;
@@ -56,6 +57,11 @@ public final class ModMusic {
 
 	private ModMusic() {}
 
+	/** Names the chat command ({@code /<root>}); call before {@link #init}. Default: {@code /<first cue set name>music}. */
+	public static void commandRoot(String root) {
+		commandRoot = root;
+	}
+
 	/** Registers a cue set. {@code cuesFile} is the JSON, {@code soundNs} the namespace whose sounds.json declares the tracks. */
 	public static void init(String name, ResourceLocation cuesFile, String soundNs) {
 		ALL.add(new Cues(name, cuesFile, soundNs));
@@ -63,9 +69,10 @@ public final class ModMusic {
 			return;
 		}
 		hooked = true;
+		final String root = commandRoot != null ? commandRoot : name + "music";
 		ClientTickEvents.END_CLIENT_TICK.register(ModMusic::tick);
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
-			ClientCommandManager.literal(name + "music")
+			ClientCommandManager.literal(root)
 				.then(ClientCommandManager.literal("on").executes(c -> {
 					enabled = true;
 					c.getSource().sendFeedback(Component.literal("Music on."));
@@ -85,7 +92,7 @@ public final class ModMusic {
 				}))
 				.executes(c -> {
 					c.getSource().sendFeedback(Component.literal("Music " + (enabled ? "on" : "off") + ", playing: " + (current == null ? "nothing" : current.id)
-						+ ". /" + name + "music on | off | skip"));
+						+ ". /" + root + " on | off | skip"));
 					return Command.SINGLE_SUCCESS;
 				})));
 	}
