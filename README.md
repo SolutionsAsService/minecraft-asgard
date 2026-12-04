@@ -116,3 +116,9 @@ off. The deploy serves the committed `site/` as static files.
 ## Credit
 
 All work in this repository is credited to SolutionsAsService.
+
+## Music
+
+Asgard carries its own soundtrack, from [minecraft-mod-music](https://github.com/SolutionsAsService/minecraft-mod-music) ([listen](https://minecraft-mod-music.shadw.app/)): six tracks: Fjord at First Light (day), Huginn and Muninn (night), The World Tree (near an altar, Yggdrasil wood or rune stone), Barrow of the Draugr (underground), Gleipnir Breaks (Fenrir), Hall of the Frost Giant (a Jotunn or the Draugr Lord near).
+It is client-side only. A client tick looks at the surroundings once a second (boss close by, altar close by, height, sky, time, the mod's own biome tags) and fades a streamed track in and out; vanilla music waits while one plays; volume follows the Music slider. What plays where is data: `assets/asgard/music_cues.json`. `/asgardmusic on | off | skip` controls it. Written by `tools/wire_mods.py` in minecraft-mod-music; the tracks are `assets/asgard/sounds/music/*.ogg`.
+Checked: the mod compiles against 1.21.4 with the Mojang mappings, `shadw-mod validate` and `lint` pass, every sound event resolves to a file. **Not checked:** that it runs in a client, how the tracks sound in play, and the cue radii and heights, which are first guesses.

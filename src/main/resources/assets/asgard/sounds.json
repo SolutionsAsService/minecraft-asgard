@@ -1,0 +1,50 @@
+{
+  "music.asgard_fjord_light": {
+    "sounds": [
+      {
+        "name": "asgard:music/asgard_fjord_light",
+        "stream": true
+      }
+    ]
+  },
+  "music.asgard_huginn_muninn": {
+    "sounds": [
+      {
+        "name": "asgard:music/asgard_huginn_muninn",
+        "stream": true
+      }
+    ]
+  },
+  "music.asgard_world_tree": {
+    "sounds": [
+      {
+        "name": "asgard:music/asgard_world_tree",
+        "stream": true
+      }
+    ]
+  },
+  "music.asgard_barrow": {
+    "sounds": [
+      {
+        "name": "asgard:music/asgard_barrow",
+        "stream": true
+      }
+    ]
+  },
+  "music.asgard_gleipnir_breaks": {
+    "sounds": [
+      {
+        "name": "asgard:music/asgard_gleipnir_breaks",
+        "stream": true
+      }
+    ]
+  },
+  "music.asgard_frost_hall": {
+    "sounds": [
+      {
+        "name": "asgard:music/asgard_frost_hall",
+        "stream": true
+      }
+    ]
+  }
+}

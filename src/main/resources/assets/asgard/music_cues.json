@@ -1,0 +1,45 @@
+{
+  "namespace": "asgard",
+  "home_biome_tags": [
+    "asgard:has_structure/yggdrasil",
+    "asgard:has_structure/thors_shrine",
+    "asgard:has_structure/rune_circle"
+  ],
+  "bosses": [
+    {
+      "entity": "asgard:fenrir",
+      "track": "asgard_gleipnir_breaks",
+      "range": 64
+    },
+    {
+      "entity": "asgard:jotunn",
+      "track": "asgard_frost_hall",
+      "range": 48
+    },
+    {
+      "entity": "asgard:draugr_lord",
+      "track": "asgard_frost_hall",
+      "range": 48
+    }
+  ],
+  "shrine_block_suffixes": [
+    "_altar"
+  ],
+  "shrine_blocks": [
+    "asgard:yggdrasil_log",
+    "asgard:yggdrasil_rune",
+    "asgard:rune_stone"
+  ],
+  "day": [
+    "asgard_fjord_light"
+  ],
+  "night": [
+    "asgard_huginn_muninn"
+  ],
+  "shrine": [
+    "asgard_world_tree"
+  ],
+  "underground": [
+    "asgard_barrow"
+  ]
+}

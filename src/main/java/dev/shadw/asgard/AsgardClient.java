@@ -7,6 +7,8 @@ import net.fabricmc.api.ClientModInitializer;
 public class AsgardClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		// soundtrack: Minecraft Music (cues in assets/asgard/music_cues.json)
+		ModMusic.init("asgard", net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("asgard", "music_cues.json"), "asgard");
 		GeneratedMobsClient.initClient();
 	}
 }
