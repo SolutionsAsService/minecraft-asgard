@@ -237,15 +237,19 @@ def temple(bp, pal, loot):
 
 # ---------- maze ----------
 
-def maze(bp, pal, loot, *, shaft_len=9, wall_h=4):
-    """pal: L, B, G, H walls, floor, ceiling, wall (the shaft's), lantern, spike."""
+def maze(bp, pal, loot, *, shaft_len=9, wall_h=4, boss=None):
+    """pal: L, B, G, H walls, floor, ceiling, wall (the shaft's), lantern, spike. `boss`: an entity id placed in the lair."""
     rows = list(bp["rows"])
     r0 = list(rows[0])
     for x in (2, 3):                                     # the top-wall gap was the Terraria shaft; here the shaft rises through the ceiling
         r0[x] = "L"
     bp = dict(bp, rows=["".join(r0)] + rows[1:])
     ex, ez = bp["entrance"]
-    return bpl.plan(bp, pal, wall_h=wall_h, shaft=(ex, ez + 1, ex + 1, ez + 2), shaft_len=shaft_len, collar=2, loot=loot)
+    S, meta = bpl.plan(bp, pal, wall_h=wall_h, shaft=(ex, ez + 1, ex + 1, ez + 2), shaft_len=shaft_len, collar=2, loot=loot)
+    if boss and "minotaur_lair" in bp["rooms"]:          # the creature that waits in the lair (the room at the maze's centre)
+        x0, z0, x1, z1 = bp["rooms"]["minotaur_lair"]
+        S.entity((x0 + x1) // 2, 1, (z0 + z1) // 2, boss)
+    return S, meta
 
 
 # ---------- buried vault ----------

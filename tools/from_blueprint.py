@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE))
 from shadwlib import kinds  # noqa: E402
 from shadwlib.kinds import mc, mix, pick  # noqa: E402
 
+NS = "asgard"
 SNAP = json.loads((HERE / "blueprints/structures.json").read_text(encoding="utf-8"))
 NAMES = {"HeimdallWatchtower": ("heimdall_watchtower", "Heimdall's Watchtower"), "BifrostGate": ("bifrost_gate", "Bifrost Gate"),
          "StrandedLongship": ("stranded_longship", "Stranded Longship"), "NorneShrine": ("norne_shrine", "Norn Shrine"),
