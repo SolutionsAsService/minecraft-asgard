@@ -59,6 +59,10 @@ def write_lang():
     extra = Path(__file__).resolve().parent / "content_lang.json"   # written by tools/gen_content.py
     if extra.exists():
         entries.update(json.loads(extra.read_text(encoding="utf-8")))
+    for name in ("terraria_structures_lang.json",):                  # written by tools/gen_terraria_structures.py
+        more = Path(__file__).resolve().parent / name
+        if more.exists():
+            entries.update(json.loads(more.read_text(encoding="utf-8")))
     path.write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

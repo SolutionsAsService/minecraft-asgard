@@ -101,5 +101,11 @@
   "entity.asgard.warg": "Warg",
   "item.asgard.warg_spawn_egg": "Warg Spawn Egg",
   "entity.asgard.sleipnir": "Sleipnir",
-  "item.asgard.sleipnir_spawn_egg": "Sleipnir Spawn Egg"
+  "item.asgard.sleipnir_spawn_egg": "Sleipnir Spawn Egg",
+  "structure.asgard.heimdall_watchtower": "Heimdall's Watchtower",
+  "structure.asgard.bifrost_gate": "Bifrost Gate",
+  "structure.asgard.stranded_longship": "Stranded Longship",
+  "structure.asgard.norne_shrine": "Norn Shrine",
+  "structure.asgard.valhalla_hall": "Valhalla Hall",
+  "structure.asgard.giants_barrow": "Giant's Barrow"
 }

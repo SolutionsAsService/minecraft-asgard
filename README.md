@@ -44,6 +44,12 @@ the icons and structures show in a real client. Using the relics, brewing, and n
 are not yet tested (`/locate` was inconclusive on the test seed). Regenerate the generated files with
 `python3 tools/gen_structures.py`, `python3 tools/gen_content.py` and `python3 tools/gen_assets.py`.
 
+Structures translated from the Terraria Asgard mod (Heimdall's Watchtower, Bifrost Gate, Stranded Longship, Norn Shrine, Valhalla Hall, Giant's Barrow):
+`python3 tools/gen_terraria_structures.py` writes their templates, worldgen data and chest loot from the blueprints in `tools/blueprints/`
+(a snapshot refreshed by `tools/snapshot_blueprints.py`), using the converters in `shadwlib/blueprint.py` (lathe, extrude, plan) as chosen in
+`tools/from_blueprint.py`. `tools/check_structures.py --ascii --png` reads the templates back and renders `site/img/shots/structure-*.png`.
+Generated, linted and read back; not yet loaded in a server or played.
+
 Part of the **Nordic Pantheon** mod pack, built with the SHADW modding stack
 ([shadw-modding](https://github.com/SolutionsAsService/shadw-modding)).
 

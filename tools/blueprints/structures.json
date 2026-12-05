@@ -1,0 +1,806 @@
+{
+ "HeimdallWatchtower": {
+  "kind": "watchtower",
+  "site": "surface",
+  "tile_map": {
+   "B": "RuneStoneBrick",
+   "G": "ValhallaGold",
+   "H": "CarvedRune",
+   "L": "TurfSod"
+  },
+  "chest_loot": {
+   "top": [
+    {
+     "item": "vanilla:GoldCoin",
+     "min": 3,
+     "max": 8
+    },
+    {
+     "item": "mod:HeimdallsEye",
+     "min": 1,
+     "max": 1,
+     "chance": 0.12
+    },
+    {
+     "item": "mod:ValhallaHoney",
+     "min": 1,
+     "max": 3,
+     "chance": 0.5
+    }
+   ],
+   "base": [
+    {
+     "item": "mod:RuneStone",
+     "min": 2,
+     "max": 6
+    },
+    {
+     "item": "vanilla:GoldCoin",
+     "min": 1,
+     "max": 3
+    }
+   ]
+  },
+  "blueprint": {
+   "width": 21,
+   "height": 52,
+   "ground_row": 48,
+   "rows": [
+    "                     ",
+    "                     ",
+    "                     ",
+    "          L          ",
+    "         LLL         ",
+    "       LLLLLLL       ",
+    "     LLLLLLLLLLL     ",
+    "   LLLLLLLLLLLLLLL   ",
+    "    B..R........B    ",
+    "    B.TR......T.B    ",
+    "    B..R........B    ",
+    "  BBB..R..Cc....BBB  ",
+    "  BBB..R..cc....BBB  ",
+    "  BBBBBRBBBBBBBBBBB  ",
+    "    BBBRBBBBBBBBB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.ppppppBB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.T.....BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    HH.R.ppppppHH    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.TpppppBB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    HH.R.......HH    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.ppppppBB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.......BB    ",
+    "    BB.R.T.....BB    ",
+    "    ...R.......BB    ",
+    "    ...R...Cc..BB    ",
+    "    ...R...cc..BB    ",
+    "BBBBBBBBBBBBBBBBBBBBB",
+    "BBBBBBBBBBBBBBBBBBBBB",
+    "                     ",
+    "                     "
+   ],
+   "rooms": {
+    "ground": [
+     6,
+     40,
+     14,
+     47
+    ],
+    "shaft": [
+     6,
+     15,
+     14,
+     39
+    ],
+    "lookout": [
+     5,
+     7,
+     15,
+     11
+    ]
+   },
+   "chests": [
+    [
+     11,
+     46,
+     "base"
+    ],
+    [
+     10,
+     11,
+     "top"
+    ]
+   ],
+   "entrance": [
+    4,
+    47
+   ]
+  }
+ },
+ "BifrostGate": {
+  "kind": "gate",
+  "site": "surface",
+  "tile_map": {
+   "B": "RuneStoneBrick",
+   "G": "ValhallaGold",
+   "H": "CarvedRune",
+   "L": "AsgardTimber"
+  },
+  "chest_loot": {
+   "gate": [
+    {
+     "item": "vanilla:GoldCoin",
+     "min": 3,
+     "max": 8
+    },
+    {
+     "item": "mod:RainbowShard",
+     "min": 1,
+     "max": 3,
+     "chance": 0.5
+    },
+    {
+     "item": "mod:RuneStone",
+     "min": 2,
+     "max": 5
+    }
+   ]
+  },
+  "blueprint": {
+   "width": 45,
+   "height": 30,
+   "ground_row": 26,
+   "rows": [
+    "                                             ",
+    "                      G                      ",
+    "                     GGG                     ",
+    "                     GGG                     ",
+    "    BBBBBBBBB BBBBBBBBBBBBBBBBB BBBBBBBBB    ",
+    "    BBBBBBBBB BHHHHHHHHHHHHHHHB BBBBBBBBB    ",
+    "    BBBBBBBBB BBBBBBBBBBBBBBBBB BBBBBBBBB    ",
+    "    BBBBBBBBB BBBBBBBBBBBBBBBBB BBBBBBBBB    ",
+    "    BBBBBBBBB  ...............  BBBBBBBBB    ",
+    "    B.......B  ...............  B.......B    ",
+    "   BB....R..BB ............... BB..R....BB   ",
+    "   BB....R..BB ............... BB..R....BB   ",
+    "   BB....R..BB ............... BB..R....BB   ",
+    "   BB....R..BB ............... BB..R....BB   ",
+    "   BB.T..RT.BB ..T.........T.. BB.TR..T.BB   ",
+    "   BB....R..BB ............... BB..R....BB   ",
+    "   BB....R..BB ............... BB..R....BB   ",
+    "   BB....R..BB ............... BB..R....BB   ",
+    "  BBB....R..BBB...............BBB..R....BBB  ",
+    "  BBB....R..BBB...............BBB..R....BBB  ",
+    "  BBB....R..BBB...............BBB..R....BBB  ",
+    "  BBB....R..BBB...............BBB..R....BBB  ",
+    "  BBB....R.........................R....BBB  ",
+    "  BBB.Cc.R.........................R.Cc.BBB  ",
+    "  BBB.cc.R.........................R.cc.BBB  ",
+    "  BBBBBBBBBBBBB...............BBBBBBBBBBBBB  ",
+    "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "                                             ",
+    "                                             "
+   ],
+   "rooms": {
+    "passage": [
+     15,
+     8,
+     29,
+     25
+    ],
+    "west": [
+     5,
+     9,
+     11,
+     24
+    ],
+    "east": [
+     33,
+     9,
+     39,
+     24
+    ]
+   },
+   "chests": [
+    [
+     6,
+     23,
+     "gate"
+    ],
+    [
+     37,
+     23,
+     "gate"
+    ]
+   ],
+   "entrance": [
+    0,
+    25
+   ]
+  }
+ },
+ "StrandedLongship": {
+  "kind": "longship",
+  "site": "surface",
+  "tile_map": {
+   "B": "LongshipPlank",
+   "G": "ValhallaGold",
+   "H": "CarvedRune",
+   "L": "SailCloth"
+  },
+  "chest_loot": {
+   "hold": [
+    {
+     "item": "mod:ThunderIron",
+     "min": 3,
+     "max": 7
+    },
+    {
+     "item": "vanilla:GoldCoin",
+     "min": 3,
+     "max": 9
+    },
+    {
+     "item": "mod:HallMeadPotion",
+     "min": 1,
+     "max": 2,
+     "chance": 0.6
+    },
+    {
+     "item": "mod:DraugrBlade",
+     "min": 1,
+     "max": 1,
+     "chance": 0.2
+    },
+    {
+     "item": "mod:FreyrsBow",
+     "min": 1,
+     "max": 1,
+     "chance": 0.12
+    }
+   ]
+  },
+  "blueprint": {
+   "width": 60,
+   "height": 27,
+   "ground_row": 24,
+   "rows": [
+    "                                                            ",
+    "                                                            ",
+    "                             BB                             ",
+    "                    BBBBBBBBBBBBBBBBBBBB                    ",
+    "                      LHHLLHHLLHHLLHHL                      ",
+    "                      LHHLLHHLLHHLLHHL                      ",
+    "                      LHHLLHHLLHHLLHHL                      ",
+    "                      LHHLLHHLLHHLLHHL                      ",
+    "                      LHHLLHHLLHHLLHHL                   GGG",
+    "                      LHHLLHHLLHHLLHHL                  BBBB",
+    "                      LHHLLHHLLHHLLHHL                  BBBB",
+    "GGG                   LHHLLHHLLHHLLHHL                  BBBB",
+    "GGG                   LHHLLHHLLHHLLHHL                BBBBB ",
+    " BBBB                 LHHLLHHLLHHLLHHL                BBBBB ",
+    " BBBB                 LHHLLHHLLHHLLHHL                BBBBB ",
+    " BBBB                        BB                       BBBBB ",
+    " BBBB   GG  GG  GG  GG  GG  GBB GG  GG  GG  GG  GG    BBBBB ",
+    " BBBB   GG  GG  GG  GG  GG  GBB GG  GG  GG  GG  GG    BBBBB ",
+    "   BBBBBBBBB.....................................BBBBBBBBB  ",
+    "    BBBBBBBB....T...........................T....BBBBBBBB   ",
+    "     BHHHHHH.....................................HHHHHHB    ",
+    "       BBBBB.....Cc..............Cc......Cc......BBBBB      ",
+    "          BH.....cc..............cc......cc......HB         ",
+    "            BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB           ",
+    "        BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB       ",
+    "        BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB       ",
+    "                                                            "
+   ],
+   "rooms": {
+    "hold": [
+     12,
+     18,
+     48,
+     22
+    ],
+    "deck": [
+     3,
+     16,
+     57,
+     17
+    ]
+   },
+   "chests": [
+    [
+     17,
+     21,
+     "hold"
+    ],
+    [
+     41,
+     21,
+     "hold"
+    ],
+    [
+     33,
+     21,
+     "hold"
+    ]
+   ],
+   "entrance": [
+    8,
+    16
+   ]
+  }
+ },
+ "NorneShrine": {
+  "kind": "ruined_shrine",
+  "site": "surface",
+  "tile_map": {
+   "B": "RuneStoneBrick",
+   "G": "ValhallaGold",
+   "H": "CarvedRune",
+   "L": "AsgardTimber"
+  },
+  "chest_loot": {
+   "relic_a": [
+    {
+     "item": "mod:RuneStone",
+     "min": 2,
+     "max": 6
+    },
+    {
+     "item": "mod:MimirsPotion",
+     "min": 1,
+     "max": 2,
+     "chance": 0.5
+    }
+   ],
+   "relic_b": [
+    {
+     "item": "mod:SpindleThread",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "item": "mod:RainbowShard",
+     "min": 1,
+     "max": 3,
+     "chance": 0.5
+    }
+   ],
+   "relic_c": [
+    {
+     "item": "mod:BifrostPotion",
+     "min": 1,
+     "max": 2,
+     "chance": 0.6
+    },
+    {
+     "item": "mod:ValkyrieFeather",
+     "min": 1,
+     "max": 2,
+     "chance": 0.3
+    },
+    {
+     "item": "vanilla:GoldCoin",
+     "min": 3,
+     "max": 8
+    }
+   ]
+  },
+  "blueprint": {
+   "width": 31,
+   "height": 24,
+   "ground_row": 10,
+   "rows": [
+    "                               ",
+    "                               ",
+    " BB....HH..................... ",
+    " BB....HH..........HH......... ",
+    " BB....HH..T.......TH......... ",
+    " BB....HH..........HH.......BB ",
+    " ......HH..HH.GGG..HH.......BB ",
+    " ......HH..HHGGGGG.HH..HH...BB ",
+    " ..B...HH..HHGGGGG.HH..HH...BB ",
+    "  GGGGGGGGGGGGGGGGG...GGGGGGG  ",
+    "BBBBBBBBBBBBBBBBBBB...BBBBBBBBB",
+    "BBBBBBBBBBBBBBBBBBB...BBBBBBBBB",
+    "BBBBBBBBBBBBBBBBBBB...BBBBBBBBB",
+    "    BBBBBBBBBBBBBBBpppBBBBB    ",
+    "    BBBBBBBBBBBBBBB...BBBBB    ",
+    "    BBBBBBBBBBBBBBB...BBBBB    ",
+    "    BBBBBBBBBBBBBBB...BBBBB    ",
+    "    BB...................BB    ",
+    "    BB.T.................BB    ",
+    "    BB...................BB    ",
+    "    BB...................BB    ",
+    "    BB.TCc...Cc...Cc.....BB    ",
+    "    BB..cc...cc...cc.....BB    ",
+    "    BBBBBBBBBBBBBBBBBBBBBBB    "
+   ],
+   "rooms": {
+    "court": [
+     2,
+     2,
+     28,
+     8
+    ],
+    "stair": [
+     19,
+     9,
+     21,
+     16
+    ],
+    "chamber": [
+     6,
+     17,
+     24,
+     22
+    ]
+   },
+   "chests": [
+    [
+     8,
+     21,
+     "relic_a"
+    ],
+    [
+     13,
+     21,
+     "relic_b"
+    ],
+    [
+     18,
+     21,
+     "relic_c"
+    ]
+   ],
+   "entrance": [
+    0,
+    8
+   ]
+  }
+ },
+ "ValhallaHall": {
+  "kind": "greek_temple",
+  "site": "surface",
+  "tile_map": {
+   "B": "RuneStoneBrick",
+   "G": "ValhallaGold",
+   "H": "CarvedRune",
+   "L": "AsgardTimber"
+  },
+  "chest_loot": {
+   "cella": [
+    {
+     "item": "mod:RuneStone",
+     "denom": 1,
+     "min": 3,
+     "max": 8
+    },
+    {
+     "item": "mod:Gungnir",
+     "denom": 5
+    },
+    {
+     "item": "mod:HeimdallsEye",
+     "denom": 4
+    },
+    {
+     "item": "mod:ValhallaHoney",
+     "denom": 1,
+     "min": 2,
+     "max": 5
+    },
+    {
+     "item": "vanilla:GoldCoin",
+     "denom": 1,
+     "min": 5,
+     "max": 12
+    }
+   ],
+   "crypt": [
+    {
+     "item": "mod:ThunderIron",
+     "denom": 1,
+     "min": 3,
+     "max": 8
+    },
+    {
+     "item": "mod:Mjolnir",
+     "denom": 7
+    },
+    {
+     "item": "mod:TyrsShield",
+     "denom": 4
+    },
+    {
+     "item": "mod:HallMeadPotion",
+     "denom": 2,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "item": "vanilla:GoldCoin",
+     "denom": 1,
+     "min": 8,
+     "max": 18
+    }
+   ]
+  },
+  "blueprint": {
+   "width": 65,
+   "height": 43,
+   "ground_row": 30,
+   "rows": [
+    "                           BBBLLLLLBBB                           ",
+    "                        BBBLLLLLLLLLLLBBB                        ",
+    "                     BBBLLLLLLLLLLLLLLLLLBBB                     ",
+    "                  BBBLLLLLLLLLLLLLLLLLLLLLLLBBB                  ",
+    "               BBBLLLLLLLLLLLLLLLLLLLLLLLLLLLLLBBB               ",
+    "            BBBLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLBBB            ",
+    "         BBBLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLBBB         ",
+    "      BBBLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLBBB      ",
+    "   BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB   ",
+    "   BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB   ",
+    "    HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH    ",
+    "    HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH    ",
+    "   BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB   ",
+    "     .HH....HH....HBB.......................BB..HH....HH....     ",
+    "     .ww....ww....wBB.......................BB..ww....ww....     ",
+    "     .ww....ww....wBB.......................BB..ww....ww....     ",
+    "     .ww....ww....wBB.......................BB..ww....ww....     ",
+    "     .ww....ww....wBB.......................BB..ww....ww....     ",
+    "     .ww....ww....wBB.......................BB..ww....ww....     ",
+    "     .ww....ww....wBB.......................BB..ww....ww....     ",
+    "     .ww....ww....wBB.......................BB..ww....ww....     ",
+    "     .ww....ww....wBB...T...............T...BB..ww....ww....     ",
+    "     .ww....ww....w.............................ww....ww....     ",
+    "     .ww....ww....w............GGG..............ww....ww....     ",
+    "     .ww....ww....w...........GGGGG.............ww....ww....     ",
+    "     .ww....ww....w.......Cc..GGGGG...Cc........ww....ww....     ",
+    "     .ww....ww....w.......cc..GGGGG...cc........ww....ww....     ",
+    "    BBBBBBBBBBBBBBBBBBB...BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB    ",
+    "  BBBBBBBBBBBBBBBBBBBBB...BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB  ",
+    "BBBBBBBBBBBBBBBBBBBBBBB...BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "BBBBBBBBBBBBBBBBBBBBBBB...BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "BBBBBBBBBBBBBBBBBBBBBBB...BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "BBBBBBBBBBBBBBBBBBBBBBBpppBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "                       ...                                       ",
+    "                       ...                                       ",
+    "                  .............................                  ",
+    "                  ..T.....T.....T.....T.....T..                  ",
+    "                  .............................                  ",
+    "                  .............................                  ",
+    "                  ..Cc.......Cc.......Cc.......                  ",
+    "                  ..cc.......cc.......cc.......                  ",
+    "                 BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB                 ",
+    "                 BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB                 "
+   ],
+   "rooms": {
+    "entrance_steps": [
+     0,
+     24,
+     4,
+     26
+    ],
+    "peristyle": [
+     5,
+     13,
+     59,
+     26
+    ],
+    "cella": [
+     21,
+     13,
+     43,
+     26
+    ],
+    "shaft": [
+     23,
+     27,
+     25,
+     34
+    ],
+    "crypt": [
+     18,
+     35,
+     46,
+     40
+    ]
+   },
+   "chests": [
+    [
+     26,
+     25,
+     "cella"
+    ],
+    [
+     38,
+     25,
+     "cella"
+    ],
+    [
+     20,
+     39,
+     "crypt"
+    ],
+    [
+     29,
+     39,
+     "crypt"
+    ],
+    [
+     38,
+     39,
+     "crypt"
+    ]
+   ],
+   "entrance": [
+    1,
+    26
+   ]
+  }
+ },
+ "GiantsBarrow": {
+  "kind": "labyrinth",
+  "site": "underground",
+  "tile_map": {
+   "B": "HelStone",
+   "G": "HelStone",
+   "H": "CarvedRune",
+   "L": "RuneMoss"
+  },
+  "chest_loot": {
+   "great": [
+    {
+     "item": "mod:Gjallarhorn",
+     "denom": 1
+    },
+    {
+     "item": "mod:FenrirsChain",
+     "denom": 1
+    },
+    {
+     "item": "mod:OdinsMantle",
+     "denom": 2
+    },
+    {
+     "item": "vanilla:GoldCoin",
+     "denom": 1,
+     "min": 15,
+     "max": 30
+    }
+   ],
+   "dead_end": [
+    {
+     "item": "mod:RuneStone",
+     "denom": 1,
+     "min": 2,
+     "max": 6
+    },
+    {
+     "item": "mod:SerpentScale",
+     "denom": 2,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "item": "mod:FreyrsTotem",
+     "denom": 8
+    },
+    {
+     "item": "vanilla:GoldCoin",
+     "denom": 1,
+     "min": 2,
+     "max": 8
+    }
+   ]
+  },
+  "blueprint": {
+   "width": 56,
+   "height": 26,
+   "ground_row": 0,
+   "rows": [
+    "LL..LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "L....L.................T......L............T....T......L",
+    "L....L........................L........................L",
+    "L....L.Cc.....................L........................L",
+    "L....L.cc...KK.............KK.L.....................KK.L",
+    "LppppLLLLLLppppLLLLLLLLLLLppppLppppLLLLLLLLLLLLLLLLppppL",
+    "L....L.......T.L........................L..T......L....L",
+    "L....L.........L........................L.........L....L",
+    "L....L.........L.....................Cc.L.........L....L",
+    "L.KK.L.........L.KK..................cc.L......KK.L....L",
+    "LppppLppppLLLLLLppppL..............LLLLLLppppLppppLppppL",
+    "L..T.L.......T.L.............................L....L..T.L",
+    "L....L.........L.............................L....L....L",
+    "L....L.........L.............................L....L....L",
+    "L....L.........L.KK..........................L....L....L",
+    "LppppLLLLLLppppLLLLLL..............LLLLLLLLLLLppppLppppL",
+    "L............T.L..T....L....L.....................L..T.L",
+    "L..............L.......L....L.....................L....L",
+    "L..............L.......L....L.....................L....L",
+    "L......KK......L.......L....L.....................L....L",
+    "LLLLLLLLLLLLLLLLppppLLLLLLLLLLLppppLLLLLLLLLLLLLLLLppppL",
+    "L................................T.........T....T......L",
+    "L......................................................L",
+    "L.Cc...................................................L",
+    "L.cc...................................................L",
+    "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+   ],
+   "rooms": {
+    "entrance_cell": [
+     1,
+     1,
+     4,
+     4
+    ],
+    "minotaur_lair": [
+     21,
+     6,
+     34,
+     19
+    ],
+    "chest_0": [
+     37,
+     8,
+     38,
+     9
+    ],
+    "chest_1": [
+     7,
+     3,
+     8,
+     4
+    ],
+    "chest_2": [
+     2,
+     23,
+     3,
+     24
+    ]
+   },
+   "chests": [
+    [
+     37,
+     8,
+     "great"
+    ],
+    [
+     7,
+     3,
+     "dead_end"
+    ],
+    [
+     2,
+     23,
+     "dead_end"
+    ]
+   ],
+   "entrance": [
+    2,
+    1
+   ]
+  }
+ }
+}
