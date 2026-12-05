@@ -84,7 +84,7 @@ class Frame:
 
 def hollow(S, y0, y1, keep=1):
     """Empty the inside of a solid mass between layers y0..y1: keep only voxels within `keep` blocks of an open face (a roof or gable that is a shell)."""
-    solid = set(S.blocks)
+    solid = S.blocks                      # read only until the removals below, so no copy of a big structure
     gone = []
     for (x, y, z) in solid:
         if not (y0 <= y <= y1):

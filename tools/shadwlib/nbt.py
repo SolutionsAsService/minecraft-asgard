@@ -15,31 +15,47 @@ def _str(s):
     return struct.pack(">H", len(b)) + b
 
 
-def _payload(t, v):
+def _write(out, t, v):
+    """Append the payload of one value to the bytearray `out` (streaming: big structures stay small in memory)."""
     if t == BYTE:
-        return struct.pack(">b", v)
-    if t == INT:
-        return struct.pack(">i", v)
-    if t == DOUBLE:
-        return struct.pack(">d", v)
-    if t == STRING:
-        return _str(v)
-    if t == LIST:
+        out += struct.pack(">b", v)
+    elif t == INT:
+        out += struct.pack(">i", v)
+    elif t == DOUBLE:
+        out += struct.pack(">d", v)
+    elif t == STRING:
+        out += _str(v)
+    elif t == LIST:
         et, items = v
-        return struct.pack(">bi", et, len(items)) + b"".join(_payload(et, x) for x in items)
-    if t == COMPOUND:
-        out = b""
+        out += struct.pack(">bi", et, len(items))
+        for x in items:
+            _write(out, et, x)
+    elif t == COMPOUND:
         for name, (tt, vv) in v.items():
-            out += struct.pack(">b", tt) + _str(name) + _payload(tt, vv)
-        return out + b"\x00"
-    if t == INT_ARRAY:
-        return struct.pack(">i", len(v)) + b"".join(struct.pack(">i", x) for x in v)
-    raise ValueError(f"unsupported NBT type {t}")
+            out += struct.pack(">b", tt)
+            out += _str(name)
+            _write(out, tt, vv)
+        out += b"\x00"
+    elif t == INT_ARRAY:
+        out += struct.pack(">i", len(v))
+        for x in v:
+            out += struct.pack(">i", x)
+    else:
+        raise ValueError(f"unsupported NBT type {t}")
+
+
+def _payload(t, v):
+    out = bytearray()
+    _write(out, t, v)
+    return bytes(out)
 
 
 def dumps(root, name=""):
     """Gzip-compressed bytes of a root compound (a dict of name -> (type, value))."""
-    return gzip.compress(struct.pack(">b", COMPOUND) + _str(name) + _payload(COMPOUND, root), 9, mtime=0)   # mtime 0: the same bytes every run
+    out = bytearray(struct.pack(">b", COMPOUND))
+    out += _str(name)
+    _write(out, COMPOUND, root)
+    return gzip.compress(bytes(out), 9, mtime=0)   # mtime 0: the same bytes every run
 
 
 class _Reader:
