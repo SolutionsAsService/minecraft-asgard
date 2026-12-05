@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "asgard:frost_giant_hall",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 46,
+    "separation": 16,
+    "salt": 7123417
+  }
+}

@@ -39,7 +39,7 @@ def _payload(t, v):
 
 def dumps(root, name=""):
     """Gzip-compressed bytes of a root compound (a dict of name -> (type, value))."""
-    return gzip.compress(struct.pack(">b", COMPOUND) + _str(name) + _payload(COMPOUND, root), 9)
+    return gzip.compress(struct.pack(">b", COMPOUND) + _str(name) + _payload(COMPOUND, root), 9, mtime=0)   # mtime 0: the same bytes every run
 
 
 class _Reader:

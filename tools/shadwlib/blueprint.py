@@ -113,7 +113,7 @@ def ladder_column(S, x, z, y0, y1, facing):
 
 # ---------- lathe ----------
 
-def lathe(bp, pal, *, metric="square", pad=4, top=0, clear=True, pillar_rows=(), keep=None, ruin=None, loot=None, door_width=3):
+def lathe(bp, pal, *, metric="square", pad=4, top=0, clear=True, pillar_rows=(), keep=None, ruin=None, loot=None, door_width=3, replace=None):
     """Spin the right half of the silhouette round the centre column.
 
     metric        "square" (Chebyshev: a square tower) or "round" (a round tower)
@@ -121,6 +121,7 @@ def lathe(bp, pal, *, metric="square", pad=4, top=0, clear=True, pillar_rows=(),
     clear         put air where the blueprint is untouched above ground (trees and hills inside the footprint go away)
     pillar_rows   [(row0, row1)] rows where the wall tile is only posts at the corners and the middle of each side (an open lookout)
     keep, ruin    optional filters: keep(dx, dz, r, row, ch) -> bool drops a voxel; ruin(x, y, z, row, ch) -> bool replaces it with air
+    replace       replace(dx, dz, r, row, ch) -> a different tile char for this voxel (move a ring-shaped gap to one side, or drop a ring with ' ')
     loot          function role -> loot table id for the chests
     Rope 'R' becomes a ladder against the inner wall (on the side opposite to a door), 'p' a full floor with a hatch round the ladder,
     a left-hand gap in the wall a 3 wide door, 'T' a wall torch, a chest a chest standing on the floor.
@@ -148,6 +149,8 @@ def lathe(bp, pal, *, metric="square", pad=4, top=0, clear=True, pillar_rows=(),
                 if r > R:
                     continue
                 ch = f.ch(cx + r, row)
+                if replace:
+                    ch = replace(dx, dz, r, row, ch)
                 x, z = c + dx, c + dz
                 if ch == " ":
                     if clear and row < g:
@@ -193,9 +196,10 @@ def lathe(bp, pal, *, metric="square", pad=4, top=0, clear=True, pillar_rows=(),
         col = Counter(x for x, _ in ropes).most_common(1)[0][0]
         rrows = sorted(row for x, row in ropes if x == col)
         sign = (1 if door_side < 0 else (-1 if col < cx else 1))
-        ref = Counter(i for i in (inner(r) for r in rrows) if i).most_common(1)[0][0]
+        inners = Counter(i for i in (inner(r) for r in rrows) if i)
+        ref = inners.most_common(1)[0][0] if inners else 0
         face = "west" if sign > 0 else "east"
-        for row in range(rrows[0], rrows[-1] + 1):
+        for row in range(rrows[0], rrows[-1] + 1 if ref else rrows[0]):
             y = f.ty(row)
             lx = c + sign * ref
             for k in (0, 1):                                        # the hatch through a floor: two deep, three wide
@@ -221,8 +225,14 @@ def lathe(bp, pal, *, metric="square", pad=4, top=0, clear=True, pillar_rows=(),
                     S.put(c + 2, f.ty(row), c - i, wall_torch("south"))
     for k, (x, row, role) in enumerate(bp["chests"]):
         dx, dz = x - cx, 1 + (k % 2)
-        S.put(c + dx, f.ty(row + 1), c + dz, *chest(toward(dx, dz), loot(role) if loot else "minecraft:chests/simple_dungeon"))
-    return S, {"start_height": f.start_height, "ground_ty": f.ty(g), "size": S.size, "centre": (c, c)}
+        y = f.ty(row + 1)
+        for ddx, ddz in sorted(((a, b) for a in range(-6, 7) for b in range(-6, 7)), key=lambda t: abs(t[0]) + abs(t[1])):   # the nearest free cell
+            px, pz = c + dx + ddx, c + dz + ddz
+            here, below = S.blocks.get((px, y, pz)), S.blocks.get((px, y - 1, pz))
+            if here == AIR and below is not None and below != AIR:
+                S.put(px, y, pz, *chest(toward(dx + ddx, dz + ddz), loot(role) if loot else "minecraft:chests/simple_dungeon"))
+                break
+    return S, {"start_height": f.start_height, "ground_ty": f.ty(g), "size": S.size, "centre": (c, c), "frame": f}
 
 
 # ---------- extrude ----------
@@ -353,10 +363,37 @@ def extrude(bp, pal, depth, *, pad=0, top=0, half=None, rules=(), room_wall=None
                     put(x, f.ty(row), spot[0], wall_torch(spot[1]))
             elif ch == "R" and walled_at(x, row):
                 put(x, f.ty(row), -(hz(x, row) - 1), ladder("south"))
+    if "K" in pal:                                                    # spikes: three wide across the room's middle
+        for row in range(H):
+            for x in range(W):
+                if f.ch(x, row) == "K":
+                    for dz in (-1, 0, 1):
+                        put(x, f.ty(row), dz, _blk(pal, "K", x, f.ty(row), Hz + dz, row))
     for k, (x, row, role) in enumerate(bp["chests"]):
         dz, face = chest_pos(k, x, row, role) if chest_pos else (0, "south")
         S.put(x, f.ty(row + 1), Hz + dz, *chest(face, loot(role) if loot else "minecraft:chests/simple_dungeon"))
     return S, {"start_height": f.start_height, "ground_ty": f.ty(g), "size": S.size, "frame": f, "Hz": Hz}
+
+
+def shaft_up(S, x0, z0, x1, z1, y_air, y_ground, wall, collar=2, y_floor=None, pier=None, row_of=lambda y: 0):
+    """A ladder shaft from a room up to the surface: air in x0..x1, z0..z1 from y_air to y_ground, ringed by `wall` from y_air up
+    to y_ground + collar (the collar is the masonry standing above ground), a ladder on the x0 side from y_floor, and a backing pier (block
+    function or state) under y_air so the ladder has something to hang on. `wall` is a palette-style function f(x, y, z, row) or a state."""
+    blk = (lambda x, y, z: wall(x, y, z, row_of(y))) if callable(wall) else (lambda x, y, z: wall)
+    for y in range(y_air, y_ground + collar + 1):
+        for z in range(z0 - 1, z1 + 2):
+            for x in range(x0 - 1, x1 + 2):
+                edge = x in (x0 - 1, x1 + 1) or z in (z0 - 1, z1 + 1)
+                if edge:
+                    S.put(x, y, z, blk(x, y, z))
+                else:
+                    S.put(x, y, z, AIR if y <= y_ground else AIR)
+    if y_floor is not None:
+        for y in range(y_floor, y_ground + 1):
+            for z in range(z0, z1 + 1):
+                if y < y_air:
+                    S.put(x0 - 1, y, z, pier(x0 - 1, y, z, row_of(y)) if callable(pier) else (pier or blk(x0 - 1, y, z)))
+                S.put(x0, y, z, ladder("east"))
 
 
 # ---------- plan ----------

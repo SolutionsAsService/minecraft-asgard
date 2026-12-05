@@ -26,12 +26,12 @@ COL = {"stone_bricks": (125, 125, 125), "mossy_stone_bricks": (104, 126, 96), "c
        "polished_andesite": (140, 142, 140), "mossy_cobblestone": (95, 120, 90), "deepslate_bricks": (60, 60, 64),
        "cracked_deepslate_bricks": (56, 56, 60), "blackstone": (42, 36, 44), "chiseled_deepslate": (54, 54, 58),
        "deepslate_tiles": (52, 52, 56), "cracked_deepslate_tiles": (50, 50, 54), "chest": (170, 110, 30), "ladder": (150, 110, 60),
-       "wall_torch": (255, 190, 60), "lantern": (255, 190, 60), "soul_lantern": (80, 200, 220), "pointed_dripstone": (130, 100, 80)}
+       "packed_ice": (140, 170, 230), "blue_ice": (100, 150, 240), "snow_block": (245, 250, 250), "tuff_bricks": (110, 112, 100), "polished_tuff": (110, 112, 104), "light_blue_wool": (90, 170, 220), "wall_torch": (255, 190, 60), "lantern": (255, 190, 60), "soul_lantern": (80, 200, 220), "pointed_dripstone": (130, 100, 80)}
 GLYPH = {"stone_bricks": "#", "mossy_stone_bricks": "m", "cracked_stone_bricks": "#", "chiseled_stone_bricks": "H", "gold_block": "G",
          "polished_blackstone_bricks": "g", "spruce_planks": "=", "dark_oak_planks": "=", "spruce_log": "|", "white_wool": "w", "red_wool": "r",
          "blue_wool": "b", "grass_block": "^", "moss_block": "^", "polished_andesite": "O", "mossy_cobblestone": "m", "deepslate_bricks": "%",
          "cracked_deepslate_bricks": "%", "blackstone": "%", "chiseled_deepslate": "H", "deepslate_tiles": "%", "cracked_deepslate_tiles": "%",
-         "chest": "C", "ladder": "L", "wall_torch": "t", "lantern": "t", "soul_lantern": "t", "pointed_dripstone": "v"}
+         "chest": "C", "ladder": "L", "packed_ice": "i", "blue_ice": "i", "snow_block": "s", "tuff_bricks": "%", "polished_tuff": "O", "light_blue_wool": "w", "wall_torch": "t", "lantern": "t", "soul_lantern": "t", "pointed_dripstone": "v"}
 
 
 def load(path):

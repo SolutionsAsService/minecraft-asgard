@@ -10,7 +10,8 @@ import json
 import sys
 from pathlib import Path
 
-IDS = ["HeimdallWatchtower", "BifrostGate", "StrandedLongship", "NorneShrine", "ValhallaHall", "GiantsBarrow"]
+IDS = ["HeimdallWatchtower", "BifrostGate", "StrandedLongship", "NorneShrine", "ValhallaHall", "GiantsBarrow",
+       "FrostGiantHall", "JotunWatchtower", "IcebornDrakkar", "FimbulCryptOne", "FimbulCryptTwo", "FimbulCryptThree"]
 root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root / "shadw-modding/adapters/terraria-tmodloader/lib"))
 from shadwtmod.tlib import structs  # noqa: E402

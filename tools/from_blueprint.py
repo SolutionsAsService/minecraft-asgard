@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
 """Asgard's translation of the Terraria Asgard structures into Minecraft 3D templates (side-view blueprint -> 3D).
 
-The generic converters (lathe, extrude, plan) live in shadwlib/blueprint.py. This file decides, per structure, which one to use, with the
-palette (Terraria tile -> Minecraft block) and the few hand rules. Blueprints come from tools/blueprints/structures.json, a snapshot of
-the Terraria generator's output (refresh it with tools/snapshot_blueprints.py), so this repo builds without the Terraria one.
+The converters (lathe, extrude, plan) are in shadwlib/blueprint.py and the per-kind builders in shadwlib/kinds.py. This file is Asgard's part:
+the palette (Terraria tile -> Minecraft block) for each structure, names, and the list. Blueprints come from tools/blueprints/structures.json, a
+snapshot of the Terraria generator's output (refresh it with tools/snapshot_blueprints.py), so this repo builds without the Terraria one.
 
-Choices, and why:
-  HeimdallWatchtower  lathe, square. It is a hollow tower on a square plan with floors every 8 rows, so the right half spun round the
-                      centre is the tower. The rope becomes a ladder, platforms floors with a hatch, the open lookout posts at corners and sides.
-  BifrostGate         extrude 7 thick. Two towers joined by a lintel with a passage through: a gate IS a thick wall, and the passage runs along z.
-  StrandedLongship    extrude 11 wide with a tapering beam (narrower at bow, stern and keel); sail and mast stay on the centre line, shields on the rails.
-  NorneShrine         extrude 15 deep with pillars at the court edges, then ruin gaps (hole scatter, worse higher up), a ladder shaft to the relic chamber.
-  ValhallaHall        extrude 35 long: a gabled temple with a colonnade ring, a walled cella with doors, a hollow pediment, a ladder shaft to the crypt.
-  GiantsBarrow        plan: the maze is a floor plan; walls 4 tall, a shaft with a ladder to the surface under a small cairn.
+Block mapping: RuneStoneBrick stone bricks with moss and cracks, CarvedRune chiseled stone bricks, ValhallaGold gold block with blackstone accents,
+AsgardTimber spruce and dark oak planks, TurfSod grass and moss, LongshipPlank planks, SailCloth white wool, HelStone and RuneMoss deepslate and
+blackstone with moss, FrostBrick packed ice, blue ice and snow, Rimestone tuff and deepslate bricks with snow flecks (powder snow was left out:
+a fleck in a floor would swallow the player). Kinds and why: see the docstring of shadwlib/kinds.py.
 """
 import json
 import sys
@@ -20,226 +16,89 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from shadwlib import blueprint as bpl  # noqa: E402
-from shadwlib.structure import state, AIR, chest, hole  # noqa: E402
+from shadwlib import kinds  # noqa: E402
+from shadwlib.kinds import mc, mix, pick  # noqa: E402
 
 SNAP = json.loads((HERE / "blueprints/structures.json").read_text(encoding="utf-8"))
-SNAKE = {"HeimdallWatchtower": "heimdall_watchtower", "BifrostGate": "bifrost_gate", "StrandedLongship": "stranded_longship",
-         "NorneShrine": "norne_shrine", "ValhallaHall": "valhalla_hall", "GiantsBarrow": "giants_barrow"}
-NAMES = {"HeimdallWatchtower": "Heimdall's Watchtower", "BifrostGate": "Bifrost Gate", "StrandedLongship": "Stranded Longship",
-         "NorneShrine": "Norn Shrine", "ValhallaHall": "Valhalla Hall", "GiantsBarrow": "Giant's Barrow"}
-VARIANTS = {"HeimdallWatchtower": 2, "BifrostGate": 2, "StrandedLongship": 2, "NorneShrine": 2, "ValhallaHall": 2, "GiantsBarrow": 1}
-_SEED = [0]
+NAMES = {"HeimdallWatchtower": ("heimdall_watchtower", "Heimdall's Watchtower"), "BifrostGate": ("bifrost_gate", "Bifrost Gate"),
+         "StrandedLongship": ("stranded_longship", "Stranded Longship"), "NorneShrine": ("norne_shrine", "Norn Shrine"),
+         "ValhallaHall": ("valhalla_hall", "Valhalla Hall"), "GiantsBarrow": ("giants_barrow", "Giant's Barrow"),
+         "FrostGiantHall": ("frost_giant_hall", "Frost Giant Hall"), "JotunWatchtower": ("jotun_watchtower", "Jotun Watchtower"),
+         "IcebornDrakkar": ("iceborn_drakkar", "Iceborn Drakkar"), "FimbulCryptOne": ("fimbul_crypt_one", "Fimbul Crypt I"),
+         "FimbulCryptTwo": ("fimbul_crypt_two", "Fimbul Crypt II"), "FimbulCryptThree": ("fimbul_crypt_three", "Fimbul Crypt III")}
+SNAKE = {k: v[0] for k, v in NAMES.items()}
+# name, description and caption for the site's structures page (tools/gen_site_structures.py writes it)
+DESC = {
+    "HeimdallWatchtower": ("A square stone tower on a stepped plinth: floors every eight blocks joined by a ladder, an open lookout of corner posts under a turf roof, a chest at the foot and one at the top. Forests, plains and hills.", "Lathed from the Terraria silhouette."),
+    "BifrostGate": ("A monumental gateway seven blocks thick: two towers with hollow chambers joined by a lintel with a rune band and a gold crest, a passage through the middle, and a chest in each tower. Plains and savanna.", "Extruded."),
+    "StrandedLongship": ("A beached longship with a tapering hull, shields along the rails, a striped sail on a mast and a dragon head at the bow, with three chests in the hold. Beaches and stony shores.", "Extruded with a narrowing beam."),
+    "NorneShrine": ("A ruined court of broken pillars and walls round a gold altar, a ladder down to a sunken chamber with three relic chests. Forests, taiga and swamp.", "Extruded, then weathered."),
+    "ValhallaHall": ("A great gabled temple on steps, ringed by columns round a walled cella with a gold altar and two chests; a hatch in the floor leads down a ladder to a crypt with three more. Plains, meadows and hills.", "Extruded 35 long."),
+    "GiantsBarrow": ("An underground maze of deepslate corridors four blocks high with chests in the dead ends and a great chest in the middle, reached by a ladder shaft under a small cairn. Draugr walk it. Forests, taiga and hills.", "Raised from the floor plan."),
+    "FrostGiantHall": ("The Valhalla temple in ice: packed ice and snow walls, tuff frieze, a gold altar, and a crypt below with the rarer chest. Snowy plains and ice spikes.", "Extruded 35 long."),
+    "JotunWatchtower": ("A giant's watchtower of packed ice with a snow-capped lookout. Snowy biomes and frozen peaks.", "Lathed."),
+    "IcebornDrakkar": ("A longship of frozen tuff stranded on the ice, with a pale striped sail and three chests in the hold. Frozen oceans, rivers and snowy beaches.", "Extruded with a narrowing beam."),
+    "FimbulCryptOne": ("A sealed vault of tuff and deepslate buried under the snow: a hall of ice pillars, a spike bed and two chests, reached by a ladder shaft from the surface. One of three with different pillar ruins.", "Extruded; a shaft to the surface."),
+    "FimbulCryptTwo": ("The second Fimbul crypt: the same vault with other fallen pillars.", "Extruded; a shaft to the surface."),
+    "FimbulCryptThree": ("The third Fimbul crypt: the same vault with other fallen pillars.", "Extruded; a shaft to the surface."),
+}
+VARIANTS = {k: (1 if k == "GiantsBarrow" or k.startswith("FimbulCrypt") else 2) for k in NAMES}
+
+# Terraria tile -> block (a state or f(x, y, z, row))
+RUNE = lambda moss, crack: mix(mc("stone_bricks"), (moss, mc("mossy_stone_bricks")), (crack, mc("cracked_stone_bricks")))  # noqa: E731
+CARVED = mc("chiseled_stone_bricks")
+GOLD = pick((88, mc("gold_block")), (12, mc("polished_blackstone_bricks")))
+TIMBER = pick((70, mc("spruce_planks")), (30, mc("dark_oak_planks")))
+TURF = pick((55, mc("grass_block", snowy="false")), (45, mc("moss_block")))
+FROST = mix(mc("packed_ice"), (15, mc("blue_ice")), (28, mc("snow_block")))
+RIME = mix(mc("tuff_bricks"), (30, mc("deepslate_bricks")), (10, mc("cracked_deepslate_bricks")), (8, mc("snow_block")))
 
 
-def h(x, y, z):
-    s = _SEED[0]
-    return hole(x + 37 * s, y + 11 * s, z + 5 * s)
-
-
-def mc(name, **props):
-    return state("minecraft:" + name, **props)
+def palette(sid):
+    if sid == "HeimdallWatchtower":
+        return {"B": RUNE(14, 10), "G": GOLD, "H": CARVED, "L": TURF, "p": TIMBER}
+    if sid == "BifrostGate":
+        return {"B": RUNE(10, 8), "G": GOLD, "H": CARVED, "L": mc("spruce_planks"), "p": mc("spruce_planks")}
+    if sid == "StrandedLongship":
+        return {"B": pick((68, mc("spruce_planks")), (32, mc("dark_oak_planks"))), "G": mc("gold_block"), "H": CARVED, "L": mc("white_wool"),
+                "trim": mc("dark_oak_planks"), "stripe_a": mc("red_wool"), "stripe_b": mc("blue_wool")}
+    if sid == "NorneShrine":
+        return {"B": RUNE(32, 18), "G": GOLD, "H": pick((60, CARVED), (40, mc("mossy_stone_bricks"))), "L": mc("spruce_planks"),
+                "floor": pick((45, mc("mossy_cobblestone")), (55, mc("stone_bricks")))}
+    if sid == "ValhallaHall":
+        return {"B": RUNE(8, 8), "G": GOLD, "H": CARVED, "w": mc("polished_andesite"), "L": pick((60, mc("spruce_planks")), (40, mc("dark_oak_planks"))),
+                "p": mc("spruce_planks")}
+    if sid == "GiantsBarrow":
+        moss = pick((40, mc("deepslate_bricks")), (22, mc("mossy_stone_bricks")), (14, mc("cracked_deepslate_bricks")), (14, mc("blackstone")), (10, mc("moss_block")))
+        hel = pick((70, mc("deepslate_bricks")), (15, mc("cracked_deepslate_bricks")), (15, mc("blackstone")))
+        return {"L": moss, "B": hel, "G": hel, "H": mc("chiseled_deepslate"), "wall": mc("deepslate_bricks"),
+                "floor": pick((75, mc("deepslate_tiles")), (25, mc("cracked_deepslate_tiles"))), "ceiling": mc("deepslate_bricks"),
+                "lantern": mc("soul_lantern", hanging="true", waterlogged="false"),
+                "spike": mc("pointed_dripstone", thickness="tip", vertical_direction="up", waterlogged="false")}
+    if sid == "FrostGiantHall":
+        return {"B": FROST, "G": GOLD, "H": RIME, "L": RIME, "w": mc("polished_tuff"), "p": mc("spruce_planks")}
+    if sid == "JotunWatchtower":
+        return {"B": FROST, "G": GOLD, "H": RIME, "L": mix(mc("snow_block"), (35, mc("tuff_bricks"))), "p": TIMBER}
+    if sid == "IcebornDrakkar":
+        return {"B": RIME, "G": mc("gold_block"), "H": FROST, "L": mc("white_wool"), "trim": FROST, "stripe_a": mc("light_blue_wool"),
+                "stripe_b": mc("white_wool")}
+    if sid.startswith("FimbulCrypt"):
+        return {"B": RIME, "G": FROST, "H": FROST, "K": mc("pointed_dripstone", thickness="tip", vertical_direction="up", waterlogged="false"),
+                "wall": RIME}
+    raise KeyError(sid)
 
 
 def loot_id(sid, role):
     return f"asgard:chests/{SNAKE[sid]}_{role}"
 
 
-def weathered(moss, crack):
-    """stone bricks with moss and cracks by deterministic scatter (percentages)"""
-    def f(x, y, z, row):
-        v = h(x, y, z)
-        return mc("mossy_stone_bricks") if v < moss else mc("cracked_stone_bricks") if v < moss + crack else mc("stone_bricks")
-    return f
-
-
-def pick(*weighted):
-    """weighted block choice by scatter: pick((60, block), (40, block))"""
-    def f(x, y, z, row):
-        v, t = h(x, y, z), 0
-        for w, b in weighted:
-            t += w
-            if v < t:
-                return b
-        return weighted[-1][1]
-    return f
-
-
-GOLD = pick((88, mc("gold_block")), (12, mc("polished_blackstone_bricks")))
-LOG = lambda axis="y": mc("spruce_log", axis=axis)  # noqa: E731
-GRASS = mc("grass_block", snowy="false")
-
-
 def build(sid, variant=0):
-    _SEED[0] = variant
+    kinds.set_seed(variant)
     spec = SNAP[sid]
     bp = json.loads(json.dumps(spec["blueprint"]))
-    loot = lambda role: loot_id(sid, role)  # noqa: E731
-    fn = {"HeimdallWatchtower": watchtower, "BifrostGate": gate, "StrandedLongship": longship, "NorneShrine": shrine,
-          "ValhallaHall": hall, "GiantsBarrow": barrow}[sid]
-    return fn(bp, loot)
-
-
-def watchtower(bp, loot):
-    pal = {"B": weathered(14, 10), "G": GOLD, "H": mc("chiseled_stone_bricks"), "L": pick((55, GRASS), (45, mc("moss_block"))),
-           "p": pick((70, mc("spruce_planks")), (30, mc("dark_oak_planks")))}
-    return bpl.lathe(bp, pal, metric="square", pad=4, pillar_rows=[(8, 10)], loot=loot)
-
-
-def gate(bp, loot):
-    pal = {"B": weathered(10, 8), "G": GOLD, "H": mc("chiseled_stone_bricks"), "L": mc("spruce_planks"), "p": mc("spruce_planks")}
-    rules = [{"rows": (0, 3), "chars": "G", "mode": "centre", "t": 1}]
-    return bpl.extrude(bp, pal, 7, pad=3, rules=rules, room_wall="B", room_rows=(8, 25), open_x=[(15, 29)], loot=loot)
-
-
-def longship(bp, loot):
-    rows, W = bp["rows"], bp["width"]
-    deck = 18
-    hull = [x for r in range(deck, bp["height"]) for x in range(W) if rows[r][x] != " "]
-    xa, xb, K, Bmax = min(hull), max(hull), bp["height"] - 1, 5
-    x0 = min(x for x in range(W) if rows[4][x] == "L")
-    mast = min(x for x in range(25, 40) if rows[15][x] == "B")
-
-    def half(x, row):
-        u = (min(max(x, xa), xb) - xa) / (xb - xa)
-        e = min(u, 1 - u)
-        fx = min(1.0, 0.25 + e * 3.0)
-        fy = 0.55 + 0.45 * (K - max(row, deck)) / (K - deck)
-        return max(1, round(Bmax * fx * fy))
-
-    def beam(x, y, z, row):
-        if row < deck:
-            return LOG("x" if row == 3 else "y")
-        return pick((68, mc("spruce_planks")), (32, mc("dark_oak_planks")))(x, y, z, row)
-
-    def trim(x, y, z, row):
-        if row < 16:                                   # sail stripes, alternately red and blue
-            return mc("red_wool") if ((x - x0) // 4) % 2 == 0 else mc("blue_wool")
-        return mc("dark_oak_planks")
-
-    pal = {"B": beam, "G": mc("gold_block"), "H": trim, "L": mc("white_wool"), "p": mc("spruce_planks")}
-    rules = [{"rows": (16, 17), "chars": "G", "mode": "sides", "t": 1},
-             {"rows": (0, 15), "chars": "G", "mode": "centre", "t": 1},
-             {"rows": (4, 14), "chars": "LH", "mode": "centre", "t": 0},
-             {"rows": (2, 3), "chars": "B", "mode": "centre", "t": 0},
-             {"rows": (0, 17), "chars": "B", "mode": "centre", "t": 1}]
-
-    def chest_pos(k, x, row, role):
-        hw = half(x, row)
-        z = (-1, 1, 0)[k % 3]
-        return max(-(hw - 1), min(hw - 1, z)), "south"
-
-    S, meta = bpl.extrude(bp, pal, 2 * Bmax + 1, half=half, rules=rules, room_wall="B", room_rows=(deck, 22), clear=False,
-                          loot=loot, chest_pos=chest_pos)
-    f, Hz = meta["frame"], meta["Hz"]
-    for row in range(3, 15):                           # the mast runs up through the sail
-        S.put(mast, f.ty(row), Hz, LOG("x" if row == 3 else "y"))
-    return S, meta
-
-
-def shrine(bp, loot):
-    rows = bp["rows"]
-    pal = {"B": weathered(32, 18), "G": GOLD, "H": pick((60, mc("chiseled_stone_bricks")), (40, mc("mossy_stone_bricks"))),
-           "floor": pick((45, mc("mossy_cobblestone")), (55, mc("stone_bricks"))), "L": mc("spruce_planks")}
-    A = bp["ground_row"]
-
-    def half(x, row):
-        return 5 if 17 <= row <= 22 else 6 if row == 23 else 7
-
-    rules = [{"rows": (9, 9), "chars": " .", "x": (19, 21), "mode": "core", "t": 1, "key": "floor"},
-             {"rows": (10, 16), "chars": ".p", "x": (19, 21), "mode": "core", "t": 1, "key": "B"},
-             {"rows": (9, 9), "chars": "G", "mode": "as", "key": "floor"},
-             {"rows": (6, 8), "chars": "G", "mode": "limit", "t": 2},
-             {"rows": (2, 8), "chars": "H", "mode": "colonnade", "pitch": 6}]
-    S, meta = bpl.extrude(bp, pal, 15, pad=3, half=half, rules=rules, room_wall="B", room_rows=(17, 22), clear=False, loot=loot,
-                          chest_pos=lambda k, x, row, role: (2, "north"))
-    f, Hz = meta["frame"], meta["Hz"]
-    gty = f.ty(A)
-    for (x, y, z), b in list(S.blocks.items()):         # ruin: more is missing the higher it stands
-        hgt = y - (gty + 1)
-        if hgt >= 1 and b[0] not in ("minecraft:air", "minecraft:chest", "minecraft:gold_block", "minecraft:polished_blackstone_bricks") \
-                and h(x, y, z) < 8 + 8 * hgt:
-            S.remove(x, y, z)
-    # a ruin does not float: drop above-ground blocks that no longer touch the ground through other blocks
-    solid = {p for p, b in S.blocks.items() if b[0] != "minecraft:air" and p[1] > gty}
-    seen, stack = set(), [p for p in solid if p[1] == gty + 1]
-    while stack:
-        p = stack.pop()
-        if p in seen:
-            continue
-        seen.add(p)
-        for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
-            q = (p[0] + d[0], p[1] + d[1], p[2] + d[2])
-            if q in solid and q not in seen:
-                stack.append(q)
-    for p in solid - seen:
-        S.remove(*p)
-    bpl.ladder_column(S, 20, Hz - 1, f.ty(22), f.ty(9), "south")
-    for row in range(17, 23):
-        S.put(20, f.ty(row), Hz - 2, mc("stone_bricks"))
-    return S, meta
-
-
-def hall(bp, loot):
-    W = bp["width"]
-    cx = W // 2
-    pal = {"B": weathered(8, 8), "G": GOLD, "H": mc("chiseled_stone_bricks"), "w": mc("polished_andesite"),
-           "L": pick((60, mc("spruce_planks")), (40, mc("dark_oak_planks"))), "p": mc("spruce_planks")}
-
-    def half(x, row):
-        return 6 if 35 <= row <= 40 else 7 if 34 <= row <= 42 else 17
-
-    rules = [{"rows": (27, 34), "chars": ".p ", "x": (cx - 9, cx - 7), "mode": "core", "t": 1, "key": "B"},
-             {"rows": (34, 34), "chars": " ", "x": (17, 47), "mode": "as", "key": "B"},
-             {"rows": (13, 13), "chars": "H", "mode": "colonnade", "pitch": 6},
-             {"rows": (14, 26), "chars": "w", "mode": "colonnade", "pitch": 6},
-             {"rows": (13, 26), "chars": "B", "x": (cx - 13, cx - 12), "mode": "limit", "t": 11},
-             {"rows": (13, 26), "chars": "B", "x": (cx + 12, cx + 13), "mode": "limit", "t": 11},
-             {"rows": (22, 26), "chars": ".", "x": (cx - 13, cx - 12), "mode": "limit", "t": 11, "gap": 1, "key": "B"},
-             {"rows": (22, 26), "chars": ".", "x": (cx + 12, cx + 13), "mode": "limit", "t": 11, "gap": 1, "key": "B"},
-             {"rows": (23, 26), "chars": "G", "mode": "limit", "t": 2}]
-
-    def torch_at(x, row, hh):
-        return (-9, "south") if row < 35 else None
-
-    def chest_pos(k, x, row, role):
-        if role == "cella":
-            return 0, ("east" if x < cx else "west")
-        return -5, "south"
-
-    S, meta = bpl.extrude(bp, pal, 35, pad=0, half=half, rules=rules, z_inset_rows=(27, 28), room_wall="B", room_rows=(35, 42),
-                          loot=loot, chest_pos=chest_pos, torch_at=torch_at)
-    f, Hz = meta["frame"], meta["Hz"]
-    wall = pal["B"]
-    for x in range(cx - 13, cx + 14):                    # the cella's own north and south walls, each with a door
-        for row in range(13, 27):
-            for dz in (-11, -10, 10, 11):
-                if abs(x - cx) <= 1 and row >= 22:
-                    S.put(x, f.ty(row), Hz + dz, AIR)
-                else:
-                    S.put(x, f.ty(row), Hz + dz, wall(x, f.ty(row), Hz + dz, row))
-    bpl.hollow(S, f.ty(7), f.ty(0), 1)                   # the pediment is a shell
-    bpl.ladder_column(S, cx - 8, Hz - 1, f.ty(40), f.ty(27), "south")
-    for row in range(35, 41):
-        S.put(cx - 8, f.ty(row), Hz - 2, wall(cx - 8, f.ty(row), Hz - 2, row))
-    return S, meta
-
-
-def barrow(bp, loot):
-    rows = bp["rows"]
-    r0 = list(rows[0])
-    for x in (2, 3):                                     # the top-wall gap was the Terraria shaft; here the shaft rises through the ceiling
-        r0[x] = "L"
-    bp["rows"][0] = "".join(r0)
-    moss = pick((40, mc("deepslate_bricks")), (22, mc("mossy_stone_bricks")), (14, mc("cracked_deepslate_bricks")),
-                (14, mc("blackstone")), (10, mc("moss_block")))
-    hel = pick((70, mc("deepslate_bricks")), (15, mc("cracked_deepslate_bricks")), (15, mc("blackstone")))
-    pal = {"L": moss, "B": hel, "G": hel, "H": mc("chiseled_deepslate"), "wall": mc("deepslate_bricks"),
-           "floor": pick((75, mc("deepslate_tiles")), (25, mc("cracked_deepslate_tiles"))), "ceiling": mc("deepslate_bricks"),
-           "lantern": mc("soul_lantern", hanging="true", waterlogged="false"),
-           "spike": mc("pointed_dripstone", thickness="tip", vertical_direction="up", waterlogged="false")}
-    ex, ez = bp["entrance"]
-    return bpl.plan(bp, pal, wall_h=4, shaft=(ex, ez + 1, ex + 1, ez + 2), shaft_len=9, collar=2, loot=loot)
+    kind = spec["kind"]
+    opts = {"watchtower": {"pillar_rows": [(8, 10)]}}.get(kind, {})
+    return kinds.KINDS[kind](bp, palette(sid), lambda role: loot_id(sid, role), **opts)
 
 
 if __name__ == "__main__":

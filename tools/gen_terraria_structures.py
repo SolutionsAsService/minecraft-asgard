@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the six structures translated from the Terraria Asgard mod: templates, worldgen data and chest loot.
+"""Generate the structures translated from the Terraria Asgard mod: templates, worldgen data and chest loot.
 
     python3 tools/gen_terraria_structures.py
 
@@ -29,6 +29,7 @@ ITEMS = {
     "mod:OdinsMantle": "minecraft:diamond_chestplate",     # a mantle is body armour; no cloak item exists yet
     "mod:HallMeadPotion": ("potion", "asgard:hall_mead"), "mod:MimirsPotion": ("potion", "asgard:mimirs_knowledge"),
     "mod:BifrostPotion": ("potion", "asgard:bifrost_spark"),
+    "mod:FrostGiantTear": "minecraft:blue_ice",              # no tear item here; blue ice is its nearest relative
 }
 
 # id: (spacing, separation, salt, biomes, step, terrain_adaptation, max_distance, spawn_overrides, variants)
@@ -47,6 +48,17 @@ CFG = {
                      "underground_structures", "none", 48,
                      {"monster": {"bounding_box": "piece", "spawns": [{"type": "asgard:draugr", "weight": 10, "minCount": 2, "maxCount": 3}]}}),
 }
+SNOWY = ["minecraft:snowy_plains", "minecraft:snowy_taiga", "minecraft:ice_spikes"]
+CFG.update({
+    "FrostGiantHall": (46, 16, 7123417, SNOWY, "surface_structures", "beard_thin", 64, {}),
+    "JotunWatchtower": (34, 12, 7123418, SNOWY + ["minecraft:frozen_peaks", "minecraft:snowy_slopes", "minecraft:grove"],
+                        "surface_structures", "beard_thin", 40, {}),
+    "IcebornDrakkar": (26, 8, 7123419, ["minecraft:frozen_ocean", "minecraft:frozen_river", "minecraft:snowy_beach"],
+                       "surface_structures", "beard_thin", 48, {}),
+    "FimbulCryptOne": (30, 10, 7123420, SNOWY + ["minecraft:frozen_peaks", "minecraft:snowy_slopes"], "underground_structures", "none", 24, {}),
+    "FimbulCryptTwo": (30, 10, 7123421, SNOWY + ["minecraft:frozen_peaks", "minecraft:snowy_slopes"], "underground_structures", "none", 24, {}),
+    "FimbulCryptThree": (30, 10, 7123422, SNOWY + ["minecraft:frozen_peaks", "minecraft:snowy_slopes"], "underground_structures", "none", 24, {}),
+})
 
 
 def write(path, obj):
@@ -93,7 +105,7 @@ def main():
         write(D / "tags/worldgen/biome/has_structure" / f"{snake}.json", {"values": biomes})
         for role, entries in fb.SNAP[sid]["chest_loot"].items():
             write(D / "loot_table/chests" / f"{snake}_{role}.json", {"type": "minecraft:chest", "pools": [pool(e) for e in entries]})
-        lang[f"structure.asgard.{snake}"] = fb.NAMES[sid]
+        lang[f"structure.asgard.{snake}"] = fb.NAMES[sid][1]
     write(LANGFILE, lang)
     print("terraria structures written:", ", ".join(fb.SNAKE.values()))
 
